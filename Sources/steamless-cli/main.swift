@@ -4,7 +4,7 @@ import SteamlessKit
 private let versionString = "1.0.0"
 
 private func printHeader() {
-    print("Steamless (arm64 native) - SteamStub DRM Remover v\(versionString)")
+    print("Steamless (arm64 native) - SteamStub Unpacker for Apple Silicon v\(versionString)")
     print("Cleanroom Swift/macOS port supporting SteamStub Variants 1.0, 2.0, 2.1, 3.0, 3.1 (x86/x64)\n")
 }
 

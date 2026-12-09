@@ -1,7 +1,7 @@
 <h1 align="center">Steamless</h1>
 
 <p align="center">
-  Native Apple Silicon macOS app and CLI for stripping SteamStub DRM from Windows executables.
+  Native Apple Silicon macOS app and CLI for unpacking SteamStub-wrapped Windows executables so compatibility tools like DAISY can run games you own on Mac.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ## What it does
 
-- **Unpacks SteamStub 1.0–3.1:** Supports 32-bit and 64-bit Windows PE files packed with SteamStub Variants 1.0, 2.0, 2.1, 3.0, and 3.1.
+- **Prepares owned games for macOS translation tools:** Unpacks SteamStub-wrapped `.exe` and `.dll` files (Variants 1.0, 2.0, 2.1, 3.0, and 3.1, 32-bit and 64-bit) so tools like DAISY can lift and run them on Apple Silicon. You still need to own the game on Steam.
 - **Runs natively on Apple Silicon:** Written in pure Swift using Apple CommonCrypto and a built-in x86-32 instruction decoder, with no Wine, .NET, or Windows dependencies.
 - **Safe non-destructive output:** Leaves the original binary untouched and writes `<filename>.unpacked.exe` alongside it.
 - **GUI and CLI included:** Drag and drop `.exe`/`.dll` files into `Steamless.app`, or automate batch unpacking with the `steamless` command-line tool.
