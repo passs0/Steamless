@@ -16,19 +16,43 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Xcode version
-        run: xcodebuild -version
+      - name: Select Xcode with Icon Composer asset support
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$XCODE_APP" ]; then
+            echo "Selecting $XCODE_APP"
+            sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          fi
+          XCODE_VERSION="$(xcodebuild -version | awk '/^Xcode / { print $2; exit }')"
+          XCODE_MAJOR="${XCODE_VERSION%%.*}"
+          if [ -z "$XCODE_MAJOR" ] || [ "$XCODE_MAJOR" -lt 26 ]; then
+            echo "Xcode 26 or later is required to compile dynamic icon assets (found: ${XCODE_VERSION:-unknown})." >&2
+            exit 1
+          fi
+          xcrun --find actool
+          xcrun actool --version
+          swift --version
+
+      - name: Run tests
+        run: swift run steamless-tests
 
       - name: Build Steamless.app and CLI
         run: |
+          export CI=true
           chmod +x scripts/build_app.sh
           ./scripts/build_app.sh
+          test -f dist/Steamless.app/Contents/Resources/Assets.car
+          test -f dist/Steamless.app/Contents/Resources/Steamless.icns
+          ICON_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIconName" dist/Steamless.app/Contents/Info.plist)
+          test "$ICON_NAME" = "Steamless"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" dist/Steamless.app/Contents/Info.plist)
           DMG_NAME="Steamless-v${VERSION}.dmg"
           mkdir -p dist/dmg_stage
           ditto dist/Steamless.app dist/dmg_stage/Steamless.app
+          cp dist/steamless dist/dmg_stage/steamless
           ln -s /Applications dist/dmg_stage/Applications
           hdiutil create -volname "Steamless" -srcfolder dist/dmg_stage -ov -format UDZO "dist/$DMG_NAME"
+          codesign --force --sign - "dist/$DMG_NAME"
           rm -rf dist/dmg_stage
           echo "DMG_NAME=$DMG_NAME" >> "$GITHUB_ENV"
 

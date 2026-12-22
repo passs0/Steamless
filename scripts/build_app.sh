@@ -31,6 +31,10 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>SteamlessApp</string>
+    <key>CFBundleIconFile</key>
+    <string>Steamless</string>
+    <key>CFBundleIconName</key>
+    <string>Steamless</string>
     <key>CFBundleIdentifier</key>
     <string>${BUNDLE_ID}</string>
     <key>CFBundleInfoDictionaryVersion</key>
@@ -53,7 +57,41 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-codesign --force --deep --sign - "$APP_DIR" >/dev/null 2>&1 || true
+if [ -d "$ROOT_DIR/assets/Steamless.icon" ]; then
+    if xcrun --find actool >/dev/null 2>&1; then
+        echo "Compiling the Light, Dark, Clear, and Tinted app icon variants..."
+        PARTIAL_PLIST="$(mktemp "$DIST_DIR/icon-partial.XXXXXX")"
+        xcrun actool "$ROOT_DIR/assets/Steamless.icon" \
+            --compile "$APP_DIR/Contents/Resources" \
+            --platform macosx \
+            --minimum-deployment-target 14.0 \
+            --app-icon Steamless \
+            --compress-pngs \
+            --enable-on-demand-resources NO \
+            --development-region en \
+            --target-device mac \
+            --output-partial-info-plist "$PARTIAL_PLIST" \
+            --output-format human-readable-text
+        /usr/libexec/PlistBuddy -c "Delete :CFBundleIconFile" "$APP_DIR/Contents/Info.plist" 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$APP_DIR/Contents/Info.plist" 2>/dev/null || true
+        /usr/libexec/PlistBuddy -c "Merge \"$PARTIAL_PLIST\"" "$APP_DIR/Contents/Info.plist"
+        rm -f "$PARTIAL_PLIST"
+    elif [ "${CI:-}" = "true" ]; then
+        echo "Error: Xcode with actool is required to build the dynamic app icon." >&2
+        exit 1
+    elif [ -f "/Applications/Steamless.app/Contents/Resources/Assets.car" ]; then
+        echo "Preserving CI-compiled dynamic icon (Assets.car) from /Applications/Steamless.app..."
+        cp "/Applications/Steamless.app/Contents/Resources/Assets.car" "$APP_DIR/Contents/Resources/Assets.car"
+        if [ -f "/Applications/Steamless.app/Contents/Resources/Steamless.icns" ]; then
+            cp "/Applications/Steamless.app/Contents/Resources/Steamless.icns" "$APP_DIR/Contents/Resources/Steamless.icns"
+        fi
+    else
+        echo "Warning: actool is unavailable; skipping dynamic icon compilation for this local build." >&2
+    fi
+fi
+
+codesign --force --deep --sign - "$APP_DIR"
+codesign --verify --deep --strict "$APP_DIR"
 
 echo "Built:"
 echo "  $APP_DIR"
