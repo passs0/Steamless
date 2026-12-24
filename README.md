@@ -28,7 +28,7 @@
 
 ## Install
 
-Download **`Steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest) and drag `Steamless.app` to `/Applications`.
+Download **`steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest) and drag `Steamless.app` to `/Applications`.
 
 Or build from source:
 ```zsh

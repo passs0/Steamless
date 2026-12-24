@@ -46,7 +46,7 @@ jobs:
           ICON_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIconName" dist/Steamless.app/Contents/Info.plist)
           test "$ICON_NAME" = "Steamless"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" dist/Steamless.app/Contents/Info.plist)
-          DMG_NAME="Steamless-v${VERSION}.dmg"
+          DMG_NAME="steamless-v${VERSION}.dmg"
           mkdir -p dist/dmg_stage
           ditto dist/Steamless.app dist/dmg_stage/Steamless.app
           cp dist/steamless dist/dmg_stage/steamless
