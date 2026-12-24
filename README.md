@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/passs0/Steamless/releases/latest"><img src="https://img.shields.io/github/v/release/passs0/Steamless?label=Latest%20Release&color=007AFF" alt="Latest Release" /></a>
+  <a href="https://github.com/passs0/steamless/releases/latest"><img src="https://img.shields.io/github/v/release/passs0/steamless?label=Latest%20Release&color=007AFF" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/macOS-14.0%2B%20%7C%20Apple%20Silicon-black?logo=apple" alt="macOS 14.0+ Apple Silicon" />
 </p>
 
@@ -28,11 +28,11 @@
 
 ## Install
 
-Download **`Steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/Steamless/releases/latest) and drag `Steamless.app` to `/Applications`.
+Download **`Steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest) and drag `Steamless.app` to `/Applications`.
 
 Or build from source:
 ```zsh
-git clone https://github.com/passs0/Steamless.git && cd Steamless
+git clone https://github.com/passs0/steamless.git && cd steamless
 ./scripts/build_app.sh
 ```
 
