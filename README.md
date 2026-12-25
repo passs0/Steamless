@@ -22,13 +22,13 @@
 ## What it does
 
 - **Prepares owned games for macOS translation tools:** Unpacks SteamStub-wrapped `.exe` and `.dll` files (Variants 1.0, 2.0, 2.1, 3.0, and 3.1, 32-bit and 64-bit) so tools like DAISY can lift and run them on Apple Silicon. You still need to own the game on Steam.
-- **Runs natively on Apple Silicon:** Written in pure Swift using Apple CommonCrypto and a built-in x86-32 instruction decoder, with no Wine, .NET, or Windows dependencies.
+- **Runs natively on Apple Silicon:** Written in pure Swift for macOS with no Wine, .NET, or Windows runtime dependencies.
 - **Safe non-destructive output:** Leaves the original binary untouched and writes `<filename>.unpacked.exe` alongside it.
-- **GUI and CLI included:** Drag and drop `.exe`/`.dll` files into `Steamless.app`, or automate batch unpacking with the `steamless` command-line tool.
+- **GUI and CLI included:** Drag and drop `.exe` or `.dll` files into `Steamless.app`, or automate batch unpacking with the `steamless` command-line tool.
 
 ## Install
 
-Download **`steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest) and drag `Steamless.app` to `/Applications`.
+Download **`steamless-v1.0.0.dmg`** from [Releases](https://github.com/passs0/steamless/releases/latest). The disk image includes both `Steamless.app` (drag to `/Applications`) and the `steamless` CLI binary (run directly or copy to your `PATH`, e.g. `/usr/local/bin`).
 
 Or build from source:
 ```zsh
@@ -36,13 +36,9 @@ git clone https://github.com/passs0/steamless.git && cd steamless
 ./scripts/build_app.sh
 ```
 
-Launch the macOS app:
+Launch the macOS app or run the CLI:
 ```zsh
 open dist/Steamless.app
-```
-
-Or run the CLI directly:
-```zsh
 ./dist/steamless /path/to/game.exe
 ```
 
@@ -54,4 +50,4 @@ swift run steamless-tests
 ## Credits
 
 - Upstream [Steamless](https://github.com/atom0s/Steamless) by atom0s.
-- Built with [Google Antigravity](https://antigravity.google) — cleanroom arm64 Swift/macOS port, CLI, and SwiftUI interface on top of upstream Steamless, steered and tested by hand.
+- Built with [Google Antigravity](https://antigravity.google) — native Apple Silicon Swift/macOS port, CLI, and SwiftUI app on top of upstream Steamless, steered and tested by hand.
